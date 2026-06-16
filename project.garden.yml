@@ -1,0 +1,16 @@
+apiVersion: garden.io/v2
+kind: Project
+name: gardendemo-back
+environments:
+  - name: dev
+defaultEnvironment: dev
+providers:
+  - name: local-kubernetes
+    environments: [dev]
+    setupIngressController: false
+    defaultNamespace: demoback-${git.branch}-${kebabCase(local.username)}
+    deploymentRegistry:
+      hostname: k3d-myregistry.localhost
+      port: 12345
+      insecure: true
+      namespace: demoback-${git.branch}-${kebabCase(local.username)}
